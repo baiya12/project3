@@ -1,0 +1,43 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}All posts{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Public notebook</p>
+    <h1>All posts, in the order they were written.</h1>
+    <p class="lede">Anyone can read every post. Signed-in authors can publish and edit their own writing.</p>
+    <div class="hero-actions">
+        {% if user.is_authenticated %}
+            <a class="button" href="{% url 'blogs:post_create' %}">Write a new post</a>
+        {% else %}
+            <a class="button" href="{% url 'login' %}">Sign in to write</a>
+            <a class="button button-quiet" href="{% url 'register' %}">Create an account</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="post-section" aria-labelledby="all-posts-heading">
+    <div class="section-heading">
+        <h2 id="all-posts-heading">Chronological archive</h2>
+        <span class="post-count">{{ posts|length }} post{{ posts|length|pluralize }}</span>
+    </div>
+
+    {% for post in posts %}
+        <article class="post-card">
+            <div class="post-meta">
+                <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'M j, Y' }}</time>
+                <span>by {{ post.author.username }}</span>
+            </div>
+            <h3><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h3>
+            <p class="post-excerpt">{{ post.text|truncatewords:36 }}</p>
+            <a class="read-more" href="{% url 'blogs:post_detail' post.pk %}">Read the post <span aria-hidden="true">→</span></a>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h3>No posts yet.</h3>
+            <p>Sign in and publish the first entry in this public notebook.</p>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

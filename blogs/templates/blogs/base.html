@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Blog{% endblock %} · Blog</title>
+    <link rel="stylesheet" href="{% static 'blogs/css/blog.css' %}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="site-header">
+        <a class="wordmark" href="{% url 'blogs:home' %}">Blog<span class="wordmark-dot">.</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="{% url 'blogs:home' %}">All posts</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'blogs:post_create' %}">New post</a>
+                <span class="nav-user">Signed in as <strong>{{ user.username }}</strong></span>
+                <form class="logout-form" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="nav-button" type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Log in</a>
+                <a class="nav-button nav-button-solid" href="{% url 'register' %}">Create account</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="flash-stack" role="status">
+            {% for message in messages %}
+                <p class="flash flash-{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Blog · a small Django project about public reading and accountable writing.</p>
+    </footer>
+</div>
+</body>
+</html>

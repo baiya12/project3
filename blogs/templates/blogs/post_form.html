@@ -1,0 +1,40 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-heading">
+        <p class="eyebrow">{% if post %}Editing an existing post{% else %}A new entry{% endif %}</p>
+        <h1>{{ page_title }}</h1>
+        <p class="form-note">
+            {% if post %}
+                You are editing “{{ post.title }}” as {{ user.username }}.
+            {% else %}
+                This will be published as {{ user.username }}.
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="panel form-panel">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+            {% for field in form %}
+                <div class="field-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<p class="field-help">{{ field.help_text|safe }}</p>{% endif %}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button class="button" type="submit">{{ submit_label }}</button>
+                <a class="button button-quiet" href="{% if post %}{% url 'blogs:post_detail' post.pk %}{% else %}{% url 'blogs:home' %}{% endif %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

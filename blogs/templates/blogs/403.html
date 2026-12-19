@@ -1,0 +1,12 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Permission denied{% endblock %}
+
+{% block content %}
+<section class="message-page">
+    <p class="eyebrow">403 · Permission denied</p>
+    <h1>That post belongs to another author.</h1>
+    <p>You can read every post publicly, but only its author can edit it.</p>
+    <a class="button" href="{% url 'blogs:home' %}">Back to all posts</a>
+</section>
+{% endblock %}

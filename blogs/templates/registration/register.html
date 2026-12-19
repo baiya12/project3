@@ -1,0 +1,31 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Create account{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="panel auth-panel">
+        <p class="eyebrow">Join the notebook</p>
+        <h1>Create an account</h1>
+        <p class="form-note">Every registered user can write; only an author can edit their own posts.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+            {% for field in form %}
+                <div class="field-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<p class="field-help">{{ field.help_text|safe }}</p>{% endif %}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button class="button" type="submit">Create account</button>
+                <a class="button button-quiet" href="{% url 'login' %}">I already have an account</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

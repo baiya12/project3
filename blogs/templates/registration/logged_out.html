@@ -1,0 +1,12 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Logged out{% endblock %}
+
+{% block content %}
+<section class="message-page">
+    <p class="eyebrow">See you soon</p>
+    <h1>You are logged out.</h1>
+    <p>All posts remain public. Sign in again when you want to write or edit.</p>
+    <a class="button" href="{% url 'login' %}">Log in</a>
+</section>
+{% endblock %}

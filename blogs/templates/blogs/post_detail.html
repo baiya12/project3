@@ -1,0 +1,22 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="single-post">
+    <a class="back-link" href="{% url 'blogs:home' %}"><span aria-hidden="true">←</span> All posts</a>
+    <p class="eyebrow">Post</p>
+    <h1>{{ post.title }}</h1>
+    <div class="post-meta post-meta-large">
+        <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'F j, Y' }}</time>
+        <span>by {{ post.author.username }}</span>
+    </div>
+    <div class="post-body">{{ post.text|linebreaks }}</div>
+    {% if user.is_authenticated and user == post.author %}
+        <div class="post-owner-actions">
+            <a class="button button-quiet" href="{% url 'blogs:post_edit' post.pk %}">Edit this post</a>
+            <p>Only the author can see and use this edit link. The server checks ownership too.</p>
+        </div>
+    {% endif %}
+</article>
+{% endblock %}
