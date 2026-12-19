@@ -2,6 +2,8 @@
 
 一个使用 Django 5.2 完成的小型博客网站，对应 Python Crash Course 第 19 章的练习 **19-1 Blog** 和 **19-5 Protected Blog**。网站允许所有人阅读博文，注册用户可以发文，但只有作者本人可以编辑自己的博文。
 
+代码仓库：https://github.com/baiya12/project3
+
 ![Blog 首页](docs/screenshots/home.png)
 
 ## 完成情况
